@@ -1,5 +1,5 @@
 Welcome to the memo wiki!
-# これからやること
+# Todo
 * wsl2でqemuを起動する
 * yoctoでqemuを起動する
 `bitbake coreimageminimal`
