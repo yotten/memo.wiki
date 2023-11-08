@@ -1,4 +1,9 @@
-Welcome to the memo wiki!
+
+WindowsPCスペック  
+メモリ：8GB  
+Yoctoリファレンスによるとディスク容量：90GB、RAM：8GB必要。  
+.wslconfigでRAMの変更が可能。  
+
 # Todo
 * wsl2でqemuを起動する  
 https://qiita.com/eggman/items/cdcfe885da1547be07f9  
