@@ -79,6 +79,17 @@ build
 ユニットファイルについて、basic.targetより早くserviceを起動させたい場合、`DefaultDependencies=no`の記載が必要。
 https://man.kusakata.com/man/systemd.special.7.html
 
+#### yoctoのコマンド
+* bitbake (recipe) でビルド
+* bitbake -e (recipe) 変数の確認
+* bitbake-layers show-layers 読み込むレイヤの表示
+* bitbake-layers show-recipes 読み込むレシピの表示
+* oe-pkgdata-util list-pkgs パッケージリストを表示
+* oe-pkgdata-util list-pkg-files (package) パッケージに含まれるファイル
+[Yocto 入門](https://qiita.com/propella/items/3b57d0c40537ac8638fa)
+#### 次の作業
+systemdを使用  
+https://qiita.com/nonemu/items/4fd768eaedaddcbdb796
 
 ※ マシンスペックの問題か、bitbake途中でエラーが発生したので、.wslconfigを修正。  
    /mnt/c/Users/(ユーザ名)/.wslconfig  
