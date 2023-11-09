@@ -16,26 +16,26 @@ https://zenn.dev/blackengineer/articles/525cd174a0f333cce430
 [LeavaTailの日記](https://leavatail.hatenablog.com/entry/2020/02/23/150022)
 
 ## 手順
-### 公式の通り以下を実施する  
+1. 公式の通り以下を実施する  
 `sudo apt install gawk wget git diffstat unzip texinfo gcc build-essential chrpath socat cpio python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev python3-subunit mesa-common-dev zstd liblz4-tool file locales`
 
-### Pokyをクローン  
+1. Pokyをクローン  
 `git clone git://git.yoctoproject.org/poky`  
 
-### ブランチをKirkstoneにする  
+1. ブランチをKirkstoneにする  
 `cd poky`
 `git checkout kirkstone`
 
-### ビルド環境の初期化  
+1. ビルド環境の初期化  
 `source oe-init-build-env`
 
-### conf/local.confを修正
+1. conf/local.confを修正  
 MACHINE ?= "qemuarm64"を有効にする
 
-### bitbake実行
+1. bitbake実行  
 `bitbake core-image-minimal`  
 
-#### pokyのディレクトリ構造  
+1. pokyのディレクトリ構造  
 <pre>
 poky/  
 ├ classes/  
@@ -43,7 +43,7 @@ poky/
 └ meta/  
   └ recipes-core/  
     └ images/  
-      ├ core-image-base.bb  
+      ├ core-image-base.bb    ← core-image(.bbclass)をベースとしている
       ├ core-image-minimal.bb  
 </pre>
 #### FEATURE_PACKAGES変数について
@@ -51,9 +51,31 @@ core-image.bbclassに定義されている以下について
 <pre>
 FEATURE_PACKAGES_weston = "packagegroup-core-weston"
 </pre>
-IMAGE_FEATURESに「weston」が追加されている場合、 packagegroup-core-westonがイメージに含まれる。
+IMAGE_FEATURES変数に「weston」が追加されている場合、 packagegroup-core-westonがイメージに含まれる。
 
+#### 作業用meta-localの作成
+最小構成は以下になる。
+<pre>
+meta-local
+└ conf
+　└ layer.conf
+</pre>
+参考：[raspberrypiでメディアサーバ(その2)](https://mickey-happygolucky.hatenablog.com/entry/2015/01/20/221652)  
 
+#### build成果物
+<pre>  
+build  
+└ tmp  
+  ├ deploy/  
+  │ ├ image/  
+  │ │ └ qemuarm64  
+  │ └ licence/
+  └ log/
+    └ cooker/
+      └ qemuarm64/
+        └ console-latest.log 
+  
+</pre>
 ※ マシンスペックの問題か、bitbake途中でエラーが発生したので、.wslconfigを修正。  
    /mnt/c/Users/(ユーザ名)/.wslconfig  
    memory=1GB→2GBに変更。
