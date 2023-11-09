@@ -74,8 +74,12 @@ build
     └ cooker/
       └ qemuarm64/
         └ console-latest.log 
-  
 </pre>
+#### systemdについて
+ユニットファイルについて、basic.targetより早くserviceを起動させたい場合、`DefaultDependencies=no`の記載が必要。
+https://man.kusakata.com/man/systemd.special.7.html
+
+
 ※ マシンスペックの問題か、bitbake途中でエラーが発生したので、.wslconfigを修正。  
    /mnt/c/Users/(ユーザ名)/.wslconfig  
    memory=1GB→2GBに変更。
