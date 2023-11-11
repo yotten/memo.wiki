@@ -103,7 +103,22 @@ https://qiita.com/nonemu/items/4fd768eaedaddcbdb796
 ※ マシンスペックの問題か、bitbake途中でエラーが発生したので、.wslconfigを修正。  
    /mnt/c/Users/(ユーザ名)/.wslconfig  
    memory=1GB→2GBに変更。
-  
+
+### デバッグのツールと手法
+#### 失敗したタスクのログの表示(Viewing Logs from Failed Tasks)
+タスクのログは${WORKDIR}/temp/log._do_taskname_.にある。  
+例)  
+tmp/work/qemux86-poky-linux/core-image-minimal/1.0-r0/temp/log.do_compile  
+#### 変数の表示(Viewing Variable Values)  
+`$ bitbake -e`  
+`$ bitbake -e recipename`  
+
+#### パッケージの表示(oe-pkgdata-util)
+`oe-pkgdata-util list-pkgs`
+`oe-pkgdata-util list-pkg-files sysvinit`
+`oe-pkgdata-util find-path /bin/mountpoint.sysvinit`
+`bitbake -g -u taskexp recipename`
+
 runqemu qemuarm64 nographic
 `bitbake coreimageminimal`
 * raspberryPI用のqemuを起動する
