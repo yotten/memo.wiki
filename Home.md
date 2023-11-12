@@ -1,3 +1,15 @@
+## core-image.bbclassのレシピを確認
+poky/meta/recipes-core/images/core-image-base.bbより
+```Java:poky/meta/recipes-core/images/core-image-base.bb
+SUMMARY = "A console-only image that fully supports the target device \
+hardware."
+
+IMAGE_FEATURES += "splash"
+
+LICENSE = "MIT"
+
+inherit core-image
+```
 
 WindowsPCスペック  
 メモリ：8GB  
