@@ -1,13 +1,3 @@
-<summary>折りたたまれるタイトル</summary>
-<pre>
-<code>
-折りたたまれる部分
-折りたたまれる部分
-折りたたまれる部分
-</code>
-</pre>
-</details>
-
 ## core-image.bbclassのレシピを確認
 poky/meta/recipes-core/images/core-image-base.bbより
 ```Java:poky/meta/recipes-core/images/core-image-base.bb
